@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-velar-blue: #24224e;
+  --color-velar-yellow: #fab913;
+  --color-velar-dark: #1a1a1a;
+  --color-velar-light: #f8f9fa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-velar-blue bg-white overflow-x-hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+/* Custom Utilities */
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20;
+}
+
+.glass-dark {
+  @apply bg-velar-blue/90 backdrop-blur-md border border-white/10;
+}
+
+.bento-card {
+  @apply rounded-2xl p-6 transition-all duration-300 hover:shadow-xl;
+}
+
+/* Prevent word breaks */
+* {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
